@@ -1,0 +1,22 @@
+[Unit]
+Description=Telegram MCP Desktop
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/opt/telegram-mcp/data/telegram/account.session
+ConditionPathExists=/opt/telegram-mcp/data/telegram/account.session.profile.json
+
+[Service]
+User=telegram-mcp
+WorkingDirectory=/opt/telegram-mcp
+Environment=PYTHONUNBUFFERED=1 PYTHON_DOTENV_DISABLED=1
+Environment=MCP_TRANSPORT=http MCP_HOST=127.0.0.1 MCP_PORT=8765
+Environment=TELEGRAM_DESKTOP_MODE=1 TELEGRAM_EXPOSED_TOOLS=chat-only
+Environment=TELEGRAM_SESSION_NAME=/opt/telegram-mcp/data/telegram/account.session
+EnvironmentFile=/opt/telegram-mcp/data/mcp.env
+ExecStart=/opt/telegram-mcp/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

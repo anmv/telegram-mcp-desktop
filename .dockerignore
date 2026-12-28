@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+.env.*
+**/*.env
+**/*.log
+data/
+transcript_cache/
+**/*.session*
+**/__pycache__/
